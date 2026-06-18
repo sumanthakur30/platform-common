@@ -1,5 +1,6 @@
 package com.shopmanagement.platform.common;
 
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -34,6 +35,42 @@ public final class BusinessTypeCapabilities {
             Map.entry("AUTO_MULTIBRAND", autoProfile("AUTO_MULTIBRAND", false)));
 
     private BusinessTypeCapabilities() {
+    }
+
+    /**
+     * Modules implied by business type regardless of subscription plan (OPD, lab, pharmacy, auto).
+     * Unioned with plan + shop {@code enabled_modules} in effective-config.
+     */
+    public static Set<String> impliedModuleCodes(BusinessTypeCapabilityProfile profile) {
+        Set<String> modules = new LinkedHashSet<>();
+        if (profile.polyclinicOpd()) {
+            modules.add("BILLING");
+            modules.add("CUSTOMERS");
+            modules.add("DOCTORS");
+            modules.add("PATIENT_RECORDS");
+            modules.add("PATIENT_QUEUE");
+            modules.add("PRESCRIPTION");
+            modules.add("PHARMACY");
+        }
+        if (profile.pathLab()) {
+            modules.add("BILLING");
+            modules.add("CUSTOMERS");
+            modules.add("LAB");
+            modules.add("PATIENT_RECORDS");
+            modules.add("PATIENT_QUEUE");
+        }
+        if (profile.pharmacyDispense() && !profile.polyclinicOpd()) {
+            modules.add("BILLING");
+            modules.add("PRESCRIPTION");
+            modules.add("PHARMACY");
+        }
+        if (profile.automobileModule()) {
+            modules.add("AUTO_PARTS");
+        }
+        if (profile.automobileWorkshop()) {
+            modules.add("WORKSHOP");
+        }
+        return modules;
     }
 
     public static BusinessTypeCapabilityProfile forBusinessType(String raw) {

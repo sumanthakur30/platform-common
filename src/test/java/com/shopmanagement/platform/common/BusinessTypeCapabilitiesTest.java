@@ -28,4 +28,31 @@ class BusinessTypeCapabilitiesTest {
         assertTrue(p.retailCatalog());
         assertFalse(p.pharmacyDispense());
     }
+
+    @Test
+    void impliedModules_polyclinic_includesOpdCodes() {
+        var modules = BusinessTypeCapabilities.impliedModuleCodes(
+                BusinessTypeCapabilities.forBusinessType("POLYCLINIC"));
+        assertTrue(modules.contains("BILLING"));
+        assertTrue(modules.contains("CUSTOMERS"));
+        assertTrue(modules.contains("DOCTORS"));
+        assertTrue(modules.contains("PATIENT_QUEUE"));
+        assertTrue(modules.contains("PHARMACY"));
+    }
+
+    @Test
+    void impliedModules_pathLab_includesBilling() {
+        var modules = BusinessTypeCapabilities.impliedModuleCodes(
+                BusinessTypeCapabilities.forBusinessType("PATH_LAB"));
+        assertTrue(modules.contains("BILLING"));
+        assertTrue(modules.contains("LAB"));
+    }
+
+    @Test
+    void impliedModules_autoParts_includesAutoPartsCode() {
+        var modules = BusinessTypeCapabilities.impliedModuleCodes(
+                BusinessTypeCapabilities.forBusinessType("AUTO_PARTS"));
+        assertTrue(modules.contains("AUTO_PARTS"));
+        assertFalse(modules.contains("DOCTORS"));
+    }
 }
