@@ -36,6 +36,14 @@ class TradeCapabilityDefaultsTest {
     }
 
     @Test
+    void autoPartsDistributorDefaults_includeWholesalePack() {
+        List<String> packs = TradeCapabilityDefaults.defaultPacksForBusinessType("AUTO_PARTS_DISTRIBUTOR");
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "WHOLESALE"));
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "RETAIL_RX"));
+        assertEquals("STRICT", TradeCapabilityDefaults.defaultComplianceModeForBusinessType("AUTO_PARTS_DISTRIBUTOR"));
+    }
+
+    @Test
     void storedPacksOverrideDefaults() {
         List<String> packs = TradeCapabilityDefaults.resolvePacks("[\"CLINIC\"]", "PHARMACY");
         assertEquals(List.of("CLINIC"), packs);

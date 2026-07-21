@@ -34,7 +34,8 @@ public final class TradeCapabilityDefaults {
             packs.add(PACK_RETAIL_RX);
         } else if ("PHARMACY".equals(bt) || "MEDICAL".equals(bt) || "RETAIL_PHARMACY".equals(bt)) {
             packs.add(PACK_RETAIL_RX);
-        } else if ("WHOLESALE".equals(bt) || "DISTRIBUTOR".equals(bt)) {
+        } else if ("WHOLESALE".equals(bt) || "DISTRIBUTOR".equals(bt)
+                || "AUTO_PARTS_DISTRIBUTOR".equals(bt) || bt.contains("DISTRIBUT")) {
             packs.add(PACK_WHOLESALE);
             packs.add(PACK_RETAIL_RX);
             packs.add(PACK_FINANCE_LITE);
@@ -59,7 +60,8 @@ public final class TradeCapabilityDefaults {
             return COMPLIANCE_OFF;
         }
         if ("PHARMACY".equals(bt) || "MEDICAL".equals(bt) || "RETAIL_PHARMACY".equals(bt)
-                || "WHOLESALE".equals(bt) || "DISTRIBUTOR".equals(bt)) {
+                || "WHOLESALE".equals(bt) || "DISTRIBUTOR".equals(bt)
+                || "AUTO_PARTS_DISTRIBUTOR".equals(bt) || bt.contains("DISTRIBUT")) {
             return COMPLIANCE_STRICT;
         }
         return COMPLIANCE_OFF;
