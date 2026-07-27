@@ -44,6 +44,17 @@ class TradeCapabilityDefaultsTest {
     }
 
     @Test
+    void pathLabDefaults_includeClinicAndLabQuality() {
+        List<String> packs = TradeCapabilityDefaults.defaultPacksForBusinessType("PATH_LAB");
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "CLINIC"));
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "LAB_QUALITY"));
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "LAB_NETWORK"));
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "LAB_SPECIALTY"));
+        assertTrue(TradeCapabilityDefaults.hasPack(packs, "LAB_ECOSYSTEM"));
+        assertEquals("OFF", TradeCapabilityDefaults.defaultComplianceModeForBusinessType("PATH_LAB"));
+    }
+
+    @Test
     void storedPacksOverrideDefaults() {
         List<String> packs = TradeCapabilityDefaults.resolvePacks("[\"CLINIC\"]", "PHARMACY");
         assertEquals(List.of("CLINIC"), packs);

@@ -18,6 +18,14 @@ public final class TradeCapabilityDefaults {
     public static final String PACK_FINANCE_LITE = "FINANCE_LITE";
     public static final String PACK_COMPLIANCE_IN = "COMPLIANCE_IN";
     public static final String PACK_MFG = "MFG";
+    /** Path lab IQC / NABL / reagent / CC settlement surfaces. */
+    public static final String PACK_LAB_QUALITY = "LAB_QUALITY";
+    /** Path lab CC / franchise / home-collection GPS network. */
+    public static final String PACK_LAB_NETWORK = "LAB_NETWORK";
+    /** Path lab microbiology + histopathology specialty. */
+    public static final String PACK_LAB_SPECIALTY = "LAB_SPECIALTY";
+    /** Path lab AI draft + FHIR export + ABHA link surfaces. */
+    public static final String PACK_LAB_ECOSYSTEM = "LAB_ECOSYSTEM";
 
     public static final String COMPLIANCE_OFF = "OFF";
     public static final String COMPLIANCE_SOFT = "SOFT";
@@ -45,6 +53,10 @@ public final class TradeCapabilityDefaults {
             packs.add(PACK_FINANCE_LITE);
         } else if ("PATH_LAB".equals(bt) || "PATHOLOGY_LAB".equals(bt) || "DIAGNOSTIC_LAB".equals(bt)) {
             packs.add(PACK_CLINIC);
+            packs.add(PACK_LAB_QUALITY);
+            packs.add(PACK_LAB_NETWORK);
+            packs.add(PACK_LAB_SPECIALTY);
+            packs.add(PACK_LAB_ECOSYSTEM);
         }
         return List.copyOf(packs);
     }
