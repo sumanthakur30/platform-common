@@ -27,5 +27,7 @@ public enum ModuleCode {
     LAB,
     PATIENT_QUEUE,
     AUTO_PARTS,
-    WORKSHOP
+    WORKSHOP,
+    /** Optional paid Omnichannel add-on (Amazon/Flipkart/Shopify/Website). Not in default plans. */
+    MARKETPLACE
 }
