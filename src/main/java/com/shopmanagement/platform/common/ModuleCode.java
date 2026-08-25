@@ -25,6 +25,11 @@ public enum ModuleCode {
     FOLLOW_UP,
     PHARMACY,
     LAB,
+    /**
+     * Optional clinic/hospital add-on: referring doctor may view connected/external Path Lab PDFs.
+     * Not implied by {@code LAB} (lab-staff workspace). Configure on the POLYCLINIC/HOSPITAL plan.
+     */
+    DOCTOR_LAB_REPORTS,
     PATIENT_QUEUE,
     AUTO_PARTS,
     WORKSHOP,
