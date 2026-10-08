@@ -34,5 +34,16 @@ public enum ModuleCode {
     AUTO_PARTS,
     WORKSHOP,
     /** Optional paid Omnichannel add-on (Amazon/Flipkart/Shopify/Website). Not in default plans. */
-    MARKETPLACE
+    MARKETPLACE,
+    /**
+     * Chargeable Cashbook add-on: daily income, daily expense, and cash/bank day book.
+     * Not implied by {@code BILLING}. Enable via Super Admin → Platform Subscription or per-shop opt-in.
+     */
+    CASHBOOK,
+    /**
+     * Chargeable Field Force add-on: promoters and salesmen for a shop.
+     * Not included in default plans. Enable per shop, or via platform feature {@code FEATURE_FIELD_FORCE}.
+     * Caps are {@code MAX_PROMOTERS}, {@code MAX_SALESMEN}, and {@code MAX_FIELD_USERS} (missing or -1 = unlimited).
+     */
+    FIELD_FORCE
 }
