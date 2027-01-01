@@ -45,5 +45,10 @@ public enum ModuleCode {
      * Not included in default plans. Enable per shop, or via platform feature {@code FEATURE_FIELD_FORCE}.
      * Caps are {@code MAX_PROMOTERS}, {@code MAX_SALESMEN}, and {@code MAX_FIELD_USERS} (missing or -1 = unlimited).
      */
-    FIELD_FORCE
+    FIELD_FORCE,
+    /**
+     * Hotel Management workspace. Implied for {@code HOTEL} tenants.
+     * Day-to-day ops use hotel-ui; shop-management-ui remains Super Admin onboarding.
+     */
+    HOTEL
 }

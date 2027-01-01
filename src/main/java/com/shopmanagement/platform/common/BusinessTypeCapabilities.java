@@ -32,7 +32,9 @@ public final class BusinessTypeCapabilities {
             Map.entry("AUTO_DEALER", autoProfile("AUTO_DEALER", true)),
             Map.entry("AUTO_PARTS_DISTRIBUTOR", autoProfile("AUTO_PARTS_DISTRIBUTOR", false)),
             Map.entry("TYRE_BATTERY_SHOP", autoProfile("TYRE_BATTERY_SHOP", false)),
-            Map.entry("AUTO_MULTIBRAND", autoProfile("AUTO_MULTIBRAND", false)));
+            Map.entry("AUTO_MULTIBRAND", autoProfile("AUTO_MULTIBRAND", false)),
+            Map.entry("HOTEL", hotelProfile("HOTEL")),
+            Map.entry("HOTEL_MANAGEMENT", hotelProfile("HOTEL")));
 
     private BusinessTypeCapabilities() {
     }
@@ -70,7 +72,17 @@ public final class BusinessTypeCapabilities {
         if (profile.automobileWorkshop()) {
             modules.add("WORKSHOP");
         }
+        if (isHotelBusinessType(profile.businessType())) {
+            modules.add("HOTEL");
+            modules.add("BILLING");
+            modules.add("CUSTOMERS");
+        }
         return modules;
+    }
+
+    public static boolean isHotelBusinessType(String raw) {
+        String bt = normalize(raw);
+        return "HOTEL".equals(bt) || "HOTEL_MANAGEMENT".equals(bt);
     }
 
     public static BusinessTypeCapabilityProfile forBusinessType(String raw) {
@@ -91,7 +103,14 @@ public final class BusinessTypeCapabilities {
         if (AUTO_TYPES.contains(bt)) {
             return autoProfile(bt, bt.contains("WORKSHOP") || bt.contains("SERVICE") || bt.contains("DEALER"));
         }
+        if (isHotelBusinessType(bt)) {
+            return hotelProfile("HOTEL");
+        }
         return profile(bt, false, false, true, false, false, false, false, "RETAIL", false, false);
+    }
+
+    private static BusinessTypeCapabilityProfile hotelProfile(String businessType) {
+        return profile(businessType, false, false, false, false, false, false, false, "HOTEL", false, false);
     }
 
     private static BusinessTypeCapabilityProfile autoProfile(String businessType, boolean workshop) {

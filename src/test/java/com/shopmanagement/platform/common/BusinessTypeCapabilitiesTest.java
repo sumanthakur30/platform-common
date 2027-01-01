@@ -55,4 +55,21 @@ class BusinessTypeCapabilitiesTest {
         assertTrue(modules.contains("AUTO_PARTS"));
         assertFalse(modules.contains("DOCTORS"));
     }
+
+    @Test
+    void hotel_isNotRetailCatalog() {
+        BusinessTypeCapabilityProfile p = BusinessTypeCapabilities.forBusinessType("HOTEL");
+        assertFalse(p.retailCatalog());
+        assertFalse(p.pathLab());
+        var modules = BusinessTypeCapabilities.impliedModuleCodes(p);
+        assertTrue(modules.contains("HOTEL"));
+        assertFalse(modules.contains("DOCTORS"));
+    }
+
+    @Test
+    void hotelManagementAlias_resolvesToHotel() {
+        BusinessTypeCapabilityProfile p = BusinessTypeCapabilities.forBusinessType("HOTEL_MANAGEMENT");
+        assertFalse(p.retailCatalog());
+        assertTrue(BusinessTypeCapabilities.isHotelBusinessType("HOTEL_MANAGEMENT"));
+    }
 }
